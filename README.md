@@ -49,6 +49,10 @@ https://blog-discuss-amber.vercel.app/
 
 源码分支：`hugo`。推送到 `hugo` 分支后，GitHub Actions 会自动构建并发布到 GitHub Pages。
 
+```bash
+git push -u origin hugo
+```
+
 首次部署前，在仓库 **Settings → Pages → Source** 选择 **GitHub Actions**。
 
 ## 主题

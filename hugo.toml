@@ -78,6 +78,11 @@ summaryLength = 70
   weight = 30
 
 [[menu.main]]
+  name = '分类'
+  url = '/categories/'
+  weight = 35
+
+[[menu.main]]
   name = '关于'
   url = '/about/'
   weight = 40

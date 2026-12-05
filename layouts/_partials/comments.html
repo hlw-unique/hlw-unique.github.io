@@ -1,0 +1,21 @@
+{{- with site.Params.waline -}}
+{{- with .serverURL -}}
+<div id="waline" class="waline-container"></div>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@waline/client@3/dist/waline.css" crossorigin="anonymous">
+<script type="module">
+    import { init } from 'https://cdn.jsdelivr.net/npm/@waline/client@3/dist/waline.js';
+
+    init({
+        el: '#waline',
+        serverURL: {{ . | jsonify | safeJS }},
+        lang: {{ site.Params.waline.lang | default "zh-CN" | jsonify | safeJS }},
+        dark: 'html[data-theme="dark"]',
+        reaction: {{ site.Params.waline.reaction | default true }},
+        pageview: {{ site.Params.waline.pageview | default true }},
+        comment: {{ site.Params.waline.comment | default true }},
+        requiredMeta: ['nick', 'mail'],
+        pageSize: 10,
+    });
+</script>
+{{- end -}}
+{{- end -}}

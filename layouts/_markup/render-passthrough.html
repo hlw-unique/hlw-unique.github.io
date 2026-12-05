@@ -1,0 +1,10 @@
+{{- $displayMode := eq .Type "block" -}}
+{{- $opts := dict "displayMode" $displayMode "output" "htmlAndMathml" "throwOnError" false -}}
+{{- with try (transform.ToMath .Inner $opts) -}}
+  {{- with .Err -}}
+    {{- warnf "KaTeX render error: %s" . -}}
+    <span class="math-error">{{ . }}</span>
+  {{- else -}}
+    {{- .Value -}}
+  {{- end -}}
+{{- end -}}

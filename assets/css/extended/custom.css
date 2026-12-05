@@ -1,0 +1,51 @@
+/* KaTeX */
+.katex-display {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0.5em 0;
+}
+
+.katex {
+    font-size: 1.05em;
+}
+
+.math-error {
+    color: #d33;
+}
+
+/* Table of contents */
+details.toc .inner {
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+/* Related posts */
+.related-posts {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+}
+
+.related-posts h2 {
+    font-size: 1.25rem;
+    margin-bottom: 0.75rem;
+}
+
+.related-posts ul {
+    padding-left: 1.25rem;
+}
+
+.related-posts li {
+    margin: 0.35rem 0;
+}
+
+.related-posts time {
+    margin-left: 0.5rem;
+    color: var(--secondary);
+    font-size: 0.9em;
+}
+
+/* Waline */
+.waline-container {
+    margin-top: 2rem;
+}

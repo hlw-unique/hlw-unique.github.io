@@ -1,0 +1,14 @@
+{{- $related := .Site.RegularPages.Related . | first 5 -}}
+{{- with $related -}}
+<section class="related-posts" aria-labelledby="related-posts-title">
+    <h2 id="related-posts-title">相关文章</h2>
+    <ul>
+        {{- range . }}
+        <li>
+            <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+        </li>
+        {{- end }}
+    </ul>
+</section>
+{{- end -}}

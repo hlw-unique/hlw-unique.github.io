@@ -1,0 +1,156 @@
+baseURL = 'https://hlw-unique.github.io/'
+title = 'luna-snow'
+theme = 'PaperMod'
+
+defaultContentLanguage = 'zh-cn'
+locale = 'zh-cn'
+hasCJKLanguage = true
+enableRobotsTXT = true
+enableEmoji = true
+summaryLength = 70
+
+[pagination]
+  pagerSize = 10
+
+[outputs]
+  home = ['HTML', 'RSS', 'JSON']
+  section = ['HTML', 'RSS']
+
+[taxonomies]
+  tag = 'tags'
+  category = 'categories'
+  series = 'series'
+
+[related]
+  threshold = 80
+  includeNewer = true
+  toLower = false
+
+  [[related.indices]]
+    name = 'tags'
+    weight = 100
+
+  [[related.indices]]
+    name = 'categories'
+    weight = 80
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+
+    [markup.goldmark.parser]
+      autoHeadingIDType = 'github'
+
+    [markup.goldmark.extensions.passthrough]
+      enable = true
+
+      [markup.goldmark.extensions.passthrough.delimiters]
+        block = [['\[', '\]'], ['$$', '$$']]
+        inline = [['\(', '\)'], ['$', '$']]
+
+  [markup.highlight]
+    noClasses = false
+    style = 'monokai'
+    lineNos = false
+    codeFences = true
+    guessSyntax = false
+    tabWidth = 4
+
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 4
+    ordered = false
+
+[[menu.main]]
+  name = '文章'
+  url = '/posts/'
+  weight = 10
+
+[[menu.main]]
+  name = '归档'
+  url = '/archives/'
+  weight = 20
+
+[[menu.main]]
+  name = '标签'
+  url = '/tags/'
+  weight = 30
+
+[[menu.main]]
+  name = '关于'
+  url = '/about/'
+  weight = 40
+
+[[menu.main]]
+  name = '搜索'
+  url = '/search/'
+  weight = 50
+
+[params]
+  env = 'production'
+  description = 'keep doing it'
+  keywords = ['luna-snow', 'liwang he', 'Hugo', 'PaperMod', '博客']
+  author = 'liwang he'
+  DateFormat = '2006年1月2日'
+  defaultTheme = 'auto'
+  disableThemeToggle = false
+  disableScrollToTop = false
+  ShowReadingTime = true
+  ShowWordCount = true
+  ShowShareButtons = true
+  ShareButtons = ['x', 'telegram', 'linkedin']
+  ShowPostNavLinks = true
+  ShowBreadCrumbs = true
+  ShowCodeCopyButtons = true
+  ShowRssButtonInSectionTermList = true
+  ShowToc = true
+  TocOpen = false
+  UseHugoToc = true
+  comments = true
+  math = true
+  mainSections = ['posts']
+
+  [params.assets]
+    favicon = 'favicon.ico'
+    favicon16x16 = 'favicon-16x16.png'
+    favicon32x32 = 'favicon-32x32.png'
+    apple_touch_icon = 'apple-touch-icon.png'
+    safari_pinned_tab = 'safari-pinned-tab.svg'
+    theme_color = '#2e2e33'
+    msapplication_TileColor = '#2e2e33'
+
+  [params.homeInfoParams]
+    Title = 'Welcome here.'
+    Content = 'Hope you can enjoy.'
+    AlignSocialIconsTo = 'center'
+
+  [params.editPost]
+    URL = 'https://github.com/hlw-unique/hlw-unique.github.io/edit/hugo/content'
+    Text = '编辑此页'
+    appendFilePath = true
+
+  [params.waline]
+    serverURL = 'https://blog-discuss-amber.vercel.app/'
+    lang = 'zh-CN'
+    reaction = true
+    pageview = true
+    comment = true
+
+  [params.fuseOpts]
+    isCaseSensitive = false
+    ignoreDiacritics = false
+    includeScore = true
+    shouldSort = true
+    includeMatches = true
+    minMatchCharLength = 0
+    findAllMatches = false
+    keys = ['title', 'permalink', 'summary', 'content']
+
+  [[params.socialIcons]]
+    name = 'github'
+    url = 'https://github.com/hlw-unique/'
+
+  [[params.socialIcons]]
+    name = 'rss'
+    url = '/index.xml'

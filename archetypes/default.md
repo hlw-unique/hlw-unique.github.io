@@ -1,7 +1,11 @@
-+++
-date = '{{ .Date }}'
-draft = true
-title = '{{ replace .File.ContentBaseName "-" " " | title }}'
-tags = []
-categories = []
-+++
+---
+title: "{{ replace .File.ContentBaseName "-" " " | title }}"
+date: {{ .Date }}
+lastmod: {{ .Date }}
+draft: true
+description: ""
+tags: []
+categories: []
+math: false
+ShowToc: true
+---

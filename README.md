@@ -21,6 +21,27 @@ hugo server -D
 - 归档页：`content/archives.md`
 - 关于页：`content/about.md`
 
+## 用 Quiet 写作
+
+文章在 [Quiet](https://quiet.md) 里写，Hugo 负责元数据和发布。`content/` 已经是 Quiet 打开的文件夹，直接在里面编辑即可。
+
+```bash
+./scripts/post.sh new "文章标题" my-post-slug   # 建带 front matter 的草稿，并在 Quiet 里打开
+./scripts/post.sh preview                       # hugo server -D，Quiet 保存即刷新浏览器
+./scripts/post.sh list                          # 列出还没发布的草稿
+./scripts/post.sh publish my-post-slug          # draft:false + 构建检查 + 提交 + 推送
+```
+
+`publish` 默认构建通过后直接 `git push`；加 `--no-push` 只提交，加 `--keep-date` 保留原 `date`。
+
+规则：
+
+- 新建文章只用 `./scripts/post.sh new`。**不要**在 Quiet 里直接新建 md，那样没有 front matter，会被 Hugo 当成正式页发布。
+- 草稿用 `draft: true`，GitHub Actions 构建不带 `-D`，草稿不会上线。
+- 图片：Quiet 粘贴的图片保存在 `content/.assets/`，文中的 `../.assets/xxx.png` 由 `hugo.toml` 的静态挂载和 `layouts/_markup/render-image.html` 发布为 `/post-assets/xxx.png`；`publish` 会连同 `content/.assets` 一起提交。
+- 站内链接用普通 Markdown（`[文字](/posts/xxx/)`），不要写 `[[双链]]`，Hugo 不认。
+- 在 Quiet 里选中文段留批注，AI 代理可以读 `quiet comments` 改稿、回复并解决。
+
 ## 公式
 
 站内使用服务端 KaTeX（Hugo `transform.ToMath`），支持：

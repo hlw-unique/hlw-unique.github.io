@@ -3,6 +3,8 @@ name: Deploy Hugo site to GitHub Pages
 on:
   push:
     branches: ["hugo"]
+  pull_request:
+    branches: ["hugo"]
   workflow_dispatch:
 
 permissions:
@@ -50,6 +52,8 @@ jobs:
           path: ./public
 
   deploy:
+    # PR 只做构建检查，不发布
+    if: github.event_name != 'pull_request'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

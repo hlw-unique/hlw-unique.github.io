@@ -9,6 +9,17 @@ enableRobotsTXT = true
 enableEmoji = true
 summaryLength = 70
 
+# Quiet 把 md 里粘贴的图片放在 content/.assets/，文章里写的是 ../.assets/xxx.png。
+# 这里把它发布到 /post-assets/，路径改写在 layouts/_markup/render-image.html。
+[module]
+  [[module.mounts]]
+    source = 'static'
+    target = 'static'
+
+  [[module.mounts]]
+    source = 'content/.assets'
+    target = 'static/post-assets'
+
 [pagination]
   pagerSize = 10
 
@@ -103,10 +114,10 @@ summaryLength = 70
   disableScrollToTop = false
   ShowReadingTime = true
   ShowWordCount = true
-  ShowShareButtons = true
+  ShowShareButtons = false
   ShareButtons = ['x', 'telegram', 'linkedin']
   ShowPostNavLinks = true
-  ShowBreadCrumbs = true
+  ShowBreadCrumbs = false
   ShowCodeCopyButtons = true
   ShowRssButtonInSectionTermList = true
   ShowToc = true

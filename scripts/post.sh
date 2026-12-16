@@ -16,7 +16,7 @@ cd "$ROOT"
 
 POSTS_DIR="content/posts"
 ASSETS_DIR="content/.assets"
-SITE_URL="https://hlw-unique.github.io"
+SITE_URL="https://luna-snow.com"
 
 die()  { printf 'error: %s\n' "$*" >&2; exit 1; }
 info() { printf '%s\n' "$*"; }

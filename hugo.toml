@@ -147,7 +147,7 @@ summaryLength = 70
     appendFilePath = true
 
   [params.waline]
-    serverURL = 'https://blog-discuss-amber.vercel.app/'
+    serverURL = 'https://waline.luna-snow.com/'
     lang = 'zh-CN'
     reaction = true
     pageview = true
